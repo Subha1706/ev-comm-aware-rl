@@ -1,0 +1,31 @@
+B.Tech Final-Year Project: Communication-Aware RL for EV Charging
+
+This package contains the current V2 time-series-integrated starter code and the project handout.
+
+DATASET STATUS
+- Caltech session CSV: 31,424 sessions
+- JPL session CSV: 33,638 sessions
+- The user's smoke test reported 100% time-series file coverage for both datasets.
+
+IMPORTANT: CURRENT CODE IS A RESEARCH STARTER, NOT A PAPER-READY VALIDATED SYSTEM.
+Phase-1 V2 completed 27 runs (9 communication conditions x 3 seeds). Those runs exposed issues that must be corrected before final model comparisons:
+1. Delay in milliseconds does not yet create sufficiently meaningful stale-observation effects at the RL control interval. Implement/test a two-clock asynchronous packet model.
+2. ACN voltage/power fields can be missing. Do not silently treat missing measurements as zero; document and test the measurement hierarchy.
+3. Validate EV-to-IEEE-33-bus mapping with controlled-load sanity tests. Do not report near-zero line/transformer loading as valid without explanation.
+4. Improve energy/departure requirements and reward scaling so low charging cannot look artificially optimal.
+5. Final ablation should use at least five seeds and frozen, identical protocols across all algorithms.
+
+RECOMMENDED START
+1. Create a Python 3.11 or 3.12 virtual environment.
+2. Install requirements: pip install -r requirements.txt
+3. Ensure Git for Windows is installed and available in PATH if you need to fetch ACN-Data-Static.
+4. Run: python smoke_test.py
+5. Run the phase-1 script only for debugging while the above issues are being corrected; do not treat its metrics as final paper results.
+
+CORE EXPERIMENTS
+- TD3: baseline
+- CA-TD3: TD3 with explicit communication features
+- GRU-TD3: recurrent temporal memory
+- CA-GRU-TD3: combined communication features and temporal memory
+
+Communication matrix E0-E8 and the 12-week implementation plan are described in BTech_Project_Handout.docx and README_V2.md.

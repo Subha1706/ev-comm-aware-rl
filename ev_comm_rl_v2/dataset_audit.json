@@ -1,0 +1,40 @@
+{
+  "caltech": {
+    "rows": 31424,
+    "columns": [
+      "_id",
+      "userInputs",
+      "sessionID",
+      "stationID",
+      "spaceID",
+      "siteID",
+      "clusterID",
+      "connectionTime",
+      "disconnectTime",
+      "kWhDelivered",
+      "doneChargingTime",
+      "timezone",
+      "userID",
+      "site_location"
+    ]
+  },
+  "jpl": {
+    "rows": 33638,
+    "columns": [
+      "_id",
+      "userInputs",
+      "sessionID",
+      "stationID",
+      "spaceID",
+      "siteID",
+      "clusterID",
+      "connectionTime",
+      "disconnectTime",
+      "kWhDelivered",
+      "doneChargingTime",
+      "timezone",
+      "userID",
+      "site_location"
+    ]
+  }
+}
