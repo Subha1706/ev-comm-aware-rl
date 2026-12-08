@@ -1,0 +1,29 @@
+site,column,dtype,n_missing,pct_missing,n_unique,example
+caltech,_id,object,0,0.0,31424,5bc90cb9f9af8b0d7fe77cd2
+caltech,userInputs,object,15036,47.84877800407332,16388,"[{'userID': 22, 'milesRequested': 170, 'WhPerMile': 350, 'mi"
+caltech,sessionID,object,0,0.0,31424,2_39_78_362_2018-04-25 11:08:04.400812
+caltech,stationID,object,0,0.0,55,2-39-78-362
+caltech,spaceID,object,0,0.0,55,CA-496
+caltech,siteID,int64,0,0.0,1,2
+caltech,clusterID,int64,0,0.0,1,39
+caltech,connectionTime,object,0,0.0,31380,"Wed, 25 Apr 2018 11:08:04 GMT"
+caltech,disconnectTime,object,0,0.0,31386,"Wed, 25 Apr 2018 13:20:10 GMT"
+caltech,kWhDelivered,float64,0,0.0,15642,7.932
+caltech,doneChargingTime,object,2055,6.539587576374745,29253,"Wed, 25 Apr 2018 13:21:10 GMT"
+caltech,timezone,object,0,0.0,1,America/Los_Angeles
+caltech,userID,float64,15036,47.84877800407332,571,22.0
+caltech,site_location,object,0,0.0,1,caltech
+jpl,_id,object,0,0.0,33638,5c36621bf9af8b4639a8e0b4
+jpl,userInputs,object,2179,6.477792972233783,31459,"[{'userID': 333, 'milesRequested': 20, 'WhPerMile': 400, 'mi"
+jpl,sessionID,object,0,0.0,33638,1_1_179_800_2018-09-05 11:04:12.876087
+jpl,stationID,object,0,0.0,52,1-1-179-800
+jpl,spaceID,object,0,0.0,52,AG-3F32
+jpl,siteID,int64,0,0.0,1,1
+jpl,clusterID,int64,0,0.0,1,1
+jpl,connectionTime,object,0,0.0,33511,"Wed, 05 Sep 2018 11:04:13 GMT"
+jpl,disconnectTime,object,0,0.0,33581,"Wed, 05 Sep 2018 19:09:35 GMT"
+jpl,kWhDelivered,float64,0,0.0,19396,9.583
+jpl,doneChargingTime,object,2037,6.055651346691242,31421,"Tue, 09 Oct 2018 00:00:02 GMT"
+jpl,timezone,object,0,0.0,1,America/Los_Angeles
+jpl,userID,float64,2179,6.477792972233783,522,333.0
+jpl,site_location,object,0,0.0,1,jpl

@@ -1,0 +1,23 @@
+{
+  "inventory": {
+    "caltech": 31424,
+    "jpl": 33638
+  },
+  "has_request": {
+    "caltech": 16387,
+    "jpl": 31445
+  },
+  "eligible_core": {
+    "caltech": 16040,
+    "jpl": 31003
+  },
+  "eligible_feasible": {
+    "caltech": 11431,
+    "jpl": 23684
+  },
+  "trace_coverage_pct": {
+    "caltech": 87.92006109979633,
+    "jpl": 76.41060705154884
+  },
+  "trace_energy_match_pct": 42.0
+}

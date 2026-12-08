@@ -1,0 +1,15 @@
+site,step,sessions,pct_of_all
+caltech,all sessions in CSV,31424,100.0
+caltech,has a user energy request  (cumulative),16387,52.148039714867615
+caltech,duration >= 0.25 h  (cumulative),16243,51.689791242362524
+caltech,duration <= 48 h  (cumulative),16215,51.600687372708755
+caltech,request <= 100 kWh  (cumulative),16056,51.09470468431772
+caltech,valid requested-departure window  (cumulative),16040,51.04378818737271
+caltech,request deliverable at 6.6 kW in actual stay  (cumulative),11431,36.376654786150716
+jpl,all sessions in CSV,33638,100.0
+jpl,has a user energy request  (cumulative),31445,93.48058743088174
+jpl,duration >= 0.25 h  (cumulative),31405,93.3616742969261
+jpl,duration <= 48 h  (cumulative),31395,93.33194601343719
+jpl,request <= 100 kWh  (cumulative),31006,92.17551578571853
+jpl,valid requested-departure window  (cumulative),31003,92.16659730067185
+jpl,request deliverable at 6.6 kW in actual stay  (cumulative),23684,70.40846661513764
