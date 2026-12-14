@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 results*/
 checkpoints/
+.pytest_cache/
+.pytest_cache/
