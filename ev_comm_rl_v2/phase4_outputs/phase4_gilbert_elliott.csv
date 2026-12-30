@@ -1,0 +1,4 @@
+GE requested,loss measured,mean burst measured,gate
+"10% loss, burst 5",0.10388541666666666,4.95675944333996,PASS
+"10% loss, burst 10",0.10473958333333333,10.03493013972056,PASS
+"20% loss, burst 10",0.19883333333333333,9.587142139628327,PASS

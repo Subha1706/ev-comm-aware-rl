@@ -1,0 +1,10 @@
+uplink delay,mean AoI s,% of control steps where the controller's view differs from ideal
+50 ms,0.0,0.0
+100 ms,0.0,0.0
+200 ms,0.0,0.0
+1 s,0.0,0.0
+1.9 s,0.0,0.0
+2.1 s,300.0,100.0
+5 s,300.0,100.0
+60 s,300.0,100.0
+300 s,300.0,100.0

@@ -56,6 +56,7 @@ class DayScenario:
     capped_batt: np.ndarray
     capped_time: np.ndarray
     params: EVModelParams
+    station_id: np.ndarray = None   # charger ID (used by Phase 3 to place each EV on a feeder bus)
 
     @property
     def n(self):
@@ -110,7 +111,7 @@ def build_day(master, date, params=None, requirement="delivered", site=None):
         soc0=np.array([v.soc0 for v in veh]), soc_final=np.array([v.soc_final for v in veh]),
         e_req=np.array([v.e_req_ac_kwh for v in veh]), e_raw=np.array([v.e_req_raw_kwh for v in veh]),
         capped_batt=np.array([v.capped_battery for v in veh]), capped_time=np.array([v.capped_time for v in veh]),
-        params=prm)
+        params=prm, station_id=m["stationID"].to_numpy(str))
 
 
 # ----------------------------------------------------------------------------------------
@@ -163,18 +164,26 @@ class ChargingSiteSim:
 
     # -- one control step ------------------------------------------------------------------
     def step(self, u):
+        """Advance one control step.  u: shape (n,)  -> same pilot for the whole step, or
+        shape (substeps, n) -> a pilot per 1-minute sub-step (used by the Phase 4 communication layer,
+        because a delayed command can take effect part-way through a step)."""
         sc, prm = self.sc, self.sc.params
         u = np.clip(np.asarray(u, dtype=float), 0.0, 1.0)
-        if u.shape != (sc.n,):
-            raise ValueError(f"u must have shape ({sc.n},), got {u.shape}")
+        if u.shape == (sc.n,):
+            u_sub = np.broadcast_to(u, (self.substeps, sc.n))
+        elif u.shape == (self.substeps, sc.n):
+            u_sub = u
+        else:
+            raise ValueError(f"u must have shape ({sc.n},) or ({self.substeps}, {sc.n}), got {u.shape}")
         h = self.dt_h / self.substeps
         t0 = self.k * self.dt_h
         step_energy = np.zeros(sc.n)
+        D_log, P_log = [self.delivered.copy()], []        # true-state log for the communication layer
 
         for j in range(self.substeps):
             a, b = t0 + j * h, t0 + (j + 1) * h
             overlap = np.clip(np.minimum(b, sc.dep_h) - np.maximum(a, sc.arr_h), 0.0, None)   # hours present
-            p = np.minimum(u * sc.p_max, accept_power(self.soc, sc.p_max, prm)) * (overlap > 0)
+            p = np.minimum(u_sub[j] * sc.p_max, accept_power(self.soc, sc.p_max, prm)) * (overlap > 0)
             if self.site_limit_kw is not None:                       # proportional curtailment
                 total = float((p * overlap / h).sum())
                 if total > self.site_limit_kw:
@@ -185,7 +194,9 @@ class ChargingSiteSim:
             self.delivered += e
             self.soc += prm.efficiency * e / sc.capacity
             step_energy += e
+            D_log.append(self.delivered.copy()); P_log.append(p.copy())
 
+        self.last_step_log = {"D": np.array(D_log), "P": np.array(P_log)}   # (substeps+1, n) cumulative kWh, (substeps, n) kW
         self.power_kw = step_energy / self.dt_h
         self.site_power_history.append(float(self.power_kw.sum()))
         self.k += 1
